@@ -1,0 +1,441 @@
+/*
+ * Archivo CSS principal - The Steakhouse
+ * Versión Unificada y Corregida
+ */
+
+/* ===============================================
+   1. Configuración Base y Fondo
+   =============================================== */
+
+body {
+    background-color: #121212;
+    font-family: 'Inter', sans-serif;
+    color: #f3f4f6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden; /* Elimina scroll horizontal accidental */
+}
+
+/* Fondo específico para la página de reservas */
+body.body-reservas {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('../img/fondo-reservas.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Fondo específico para selección de mesas */
+body.body-mesas {
+    background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url('../img/mesas_pedidos.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Títulos y Fuentes */
+.font-serif-display, 
+.section-title,
+.navbar-brand-text,
+.title-gold,
+h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.title-gold {
+    color: #c09a5b !important;
+}
+
+/* ===============================================
+   2. Encabezado (Header)
+   =============================================== */
+
+#main-header .navbar {
+    background-color: rgba(20, 10, 10, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #c09a5b;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 1030;
+}
+
+#main-header .navbar-brand-text {
+    font-size: 1.3rem;
+    color: #f3f4f6;
+    letter-spacing: 1px;
+}
+
+#main-header .nav-link {
+    color: #d1d5db;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+}
+
+#main-header .nav-link:hover,
+#main-header .nav-link.active {
+    color: #c09a5b;
+}
+
+/* ===============================================
+   3. ESTILOS DEL MENÚ Y CATEGORÍAS
+   =============================================== */
+
+/* Pestañas de Categorías (Tabs) - Estilo Nube/Tags */
+.nav-pills {
+    flex-wrap: wrap !important;      /* Permite que bajen de línea en móvil */
+    overflow-x: visible !important;  /* Quita el scroll horizontal forzado */
+    justify-content: center !important;
+    gap: 8px;                        /* Espacio entre botones */
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.nav-pills .nav-item {
+    margin: 0;
+}
+
+.nav-pills .nav-link {
+    color: #d1d5db;
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid #444;
+    border-radius: 50px; /* Estilo redondeado "chip" */
+    padding: 8px 20px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: rgba(192, 154, 91, 0.2);
+    border-color: #c09a5b;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #c09a5b;
+    color: #fff;
+    border-color: #c09a5b;
+    box-shadow: 0 4px 12px rgba(192, 154, 91, 0.4); /* Brillo dorado */
+    transform: translateY(-2px);
+}
+
+/* Grid de Productos */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    padding-bottom: 80px;
+}
+
+/* Tarjeta de Producto */
+.card-producto {
+    background-color: rgba(30, 25, 25, 0.95);
+    border: 1px solid #4d3a36;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-producto:hover {
+    transform: translateY(-5px);
+    border-color: #c09a5b;
+    box-shadow: 0 5px 15px rgba(192, 154, 91, 0.15);
+}
+
+.card-producto .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+    transition: opacity 0.3s;
+}
+
+/* Botón Flotante del Carrito */
+.floating-cart-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1050;
+    border-radius: 50px;
+    padding: 12px 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    background-color: #c09a5b;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.floating-cart-btn:hover {
+    background-color: #a07d4b;
+    transform: scale(1.05);
+}
+
+.cart-badge {
+    background-color: #dc3545;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* ===============================================
+   4. Contenedor de Reservas y Formularios
+   =============================================== */
+
+.reserva-flow-container {
+    padding-top: 2rem;
+    padding-bottom: 6rem;
+    position: relative;
+    z-index: 5;
+    max-width: 100%;
+}
+
+/* Tarjetas oscuras (Glassmorphism) */
+.card-dark-theme {
+    background-color: rgba(30, 25, 25, 0.95) !important;
+    border: 1px solid rgba(192, 154, 91, 0.4) !important;
+    border-radius: 12px !important;
+    color: #f3f4f6 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.step-title {
+    color: #c09a5b !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    border-bottom: 1px solid rgba(192, 154, 91, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.form-logo {
+    max-width: 130px;
+    height: auto;
+    display: block;
+    margin: 0 auto 1.5rem auto;
+    filter: drop-shadow(0 0 8px rgba(192, 154, 91, 0.3));
+}
+
+/* Inputs Generales */
+.card-dark-theme .form-control,
+.card-dark-theme .form-select {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid #555 !important;
+    color: #fff !important;
+    padding: 0.7rem 1rem;
+}
+
+.card-dark-theme .form-control:focus,
+.card-dark-theme .form-select:focus {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+    border-color: #c09a5b !important;
+    box-shadow: 0 0 0 0.25rem rgba(192, 154, 91, 0.25) !important;
+    outline: none;
+}
+
+/* ===============================================
+   5. Animación de Fuego (Partículas)
+   =============================================== */
+
+.fire-particles-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    bottom: -10px;
+    background: radial-gradient(circle, rgba(255,160,60,1) 0%, rgba(255,69,0,0) 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: rise 4s infinite ease-in;
+}
+
+@keyframes rise {
+    0% { bottom: -10px; transform: translateX(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+    100% { bottom: 100%; transform: translateX(-20px); opacity: 0; }
+}
+
+/* ===============================================
+   6. ESTILOS DE MESAS (DISEÑO MEJORADO)
+   =============================================== */
+
+.mesa-selector-container {
+    perspective: 1000px;
+    margin-bottom: 20px;
+}
+
+/* CORRECCIÓN CRÍTICA: 
+   Usamos opacity: 0 y position: absolute para ocultarlo SIN borrarlo del DOM.
+   Esto permite que la validación HTML5 "required" funcione.
+*/
+.mesa-card-input {
+    opacity: 0;
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.mesa-card-label {
+    display: block;
+    cursor: pointer;
+    position: relative;
+    width: 100%;
+    transition: transform 0.2s;
+}
+
+.mesa-card-label:hover {
+    transform: translateY(-5px);
+}
+
+/* --- CAJA DE LA MESA BASE --- */
+.mesa-content {
+    background-color: #1e1e1e; /* Fondo oscuro sólido */
+    border: 2px solid #333;    /* Borde sutil por defecto */
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;         /* Altura uniforme */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Icono de la silla */
+.icon-mesa {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #6c757d; /* Gris apagado por defecto */
+    transition: color 0.3s;
+}
+
+/* Textos dentro de la mesa */
+.mesa-content h5 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+}
+.mesa-content small {
+    color: #aaa;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+}
+
+/* --- ESTILO PREMIUM (DORADO) --- */
+.mesa-card-label.premium .mesa-content {
+    background: linear-gradient(160deg, #2b2418 0%, #1a1a1a 100%);
+    border-color: #634f2d; /* Borde dorado oscuro */
+}
+.mesa-card-label.premium .icon-mesa {
+    color: #c09a5b; /* Icono Dorado inicial */
+    text-shadow: 0 0 15px rgba(192, 154, 91, 0.2);
+}
+.mesa-badge {
+    background-color: #c09a5b;
+    color: #000;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    margin-top: 10px;
+    box-shadow: 0 2px 10px rgba(192, 154, 91, 0.3);
+}
+
+/* --- ESTADO SELECCIONADO (CHECKED) --- */
+.mesa-card-input:checked + .mesa-content {
+    background-color: #c09a5b !important; /* Fondo Dorado Intenso */
+    background: linear-gradient(135deg, #c09a5b 0%, #a07d4b 100%);
+    border-color: #fff !important;
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(192, 154, 91, 0.6);
+}
+
+/* Cambiar colores de texto al seleccionar */
+.mesa-card-input:checked + .mesa-content .icon-mesa,
+.mesa-card-input:checked + .mesa-content h5,
+.mesa-card-input:checked + .mesa-content small {
+    color: #fff !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Ocultar badge al seleccionar para limpiar visualmente */
+.mesa-card-input:checked + .mesa-content .mesa-badge {
+    background-color: #fff;
+    color: #c09a5b;
+}
+
+/* ===============================================
+   7. Responsividad (Móvil)
+   =============================================== */
+
+@media (max-width: 768px) {
+    body { font-size: 14px; }
+    
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Ajustes del Menú Grid en Móvil */
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+        gap: 12px;
+    }
+
+    /* Tarjetas de producto más compactas */
+    .card-producto .card-body { padding: 0.8rem !important; }
+    .card-producto h5 { font-size: 0.95rem !important; margin-bottom: 0.3rem; line-height: 1.2; }
+    .card-producto .precio { font-size: 1rem !important; }
+    .card-producto .btn-add { font-size: 0.75rem !important; padding: 0.3rem 0.7rem; }
+    .card-producto .card-img-top { height: 130px !important; }
+
+    /* Botón flotante más compacto */
+    .floating-cart-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 18px;
+    }
+
+    /* Formularios y Mesas en Móvil */
+    .card-dark-theme { padding: 0 !important; }
+    .card-body { padding: 1rem !important; }
+    
+    h2.font-serif-display { font-size: 1.5rem; }
+    .form-logo { max-width: 80px; }
+
+    /* Mesas Responsivas */
+    .mesa-content {
+        padding: 15px 10px;
+        min-height: 130px;
+    }
+    .icon-mesa { font-size: 2rem; margin-bottom: 8px; }
+    .mesa-content h5 { font-size: 1rem; }
+    .mesa-content small { font-size: 0.8rem; }
+}

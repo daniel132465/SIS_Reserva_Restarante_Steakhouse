@@ -1,0 +1,19 @@
+.venv/
+
+# Base de datos local
+db.sqlite3
+
+# Archivos de cache de Python
+# ...existing code...
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/db.sqlite3
+*.py[cod]
+.env
